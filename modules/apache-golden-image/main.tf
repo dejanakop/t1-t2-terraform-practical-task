@@ -45,4 +45,8 @@ resource "google_compute_image" "default" {
   name        = "${var.base_name}-apache-image-${local.suffix}"
   family      = "${var.base_name}-apache-image-family"
   source_disk = google_compute_disk.temp_disk.id
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
