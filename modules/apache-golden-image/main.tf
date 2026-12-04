@@ -4,9 +4,9 @@ resource "terraform_data" "startup_script_hash" {
 
 resource "google_compute_instance" "temp_instance" {
 
-  name = "temp_instance"
+  name         = "temp_instance"
   machine_type = "e2.small"
-  zone = var.zone
+  zone         = var.zone
 
   tags = var.tags
 
@@ -31,7 +31,7 @@ resource "google_compute_instance" "temp_instance" {
 }
 
 resource "google_compute_image" "default" {
-  name = "${var.base_name}-apache-image"
-  family = "${var.base_name}-apache-image-family"
+  name        = "${var.base_name}-apache-image"
+  family      = "${var.base_name}-apache-image-family"
   source_disk = google_compute_instance.temp_instance.source_disk[0].source_disk
 }
