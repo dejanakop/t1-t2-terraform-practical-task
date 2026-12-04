@@ -7,11 +7,11 @@ locals {
 }
 
 resource "google_compute_disk" "temp_disk" {
-  name = "${var.base_name}-temp-disk-${local.suffix}"
-  zone = var.zone
+  name  = "${var.base_name}-temp-disk-${local.suffix}"
+  zone  = var.zone
   image = "debian-cloud/debian-11"
-  type = "pd-balanced"
-  size = 10
+  type  = "pd-balanced"
+  size  = 10
 }
 
 resource "google_compute_instance" "temp_instance" {
@@ -27,7 +27,7 @@ resource "google_compute_instance" "temp_instance" {
   }
 
   boot_disk {
-    source = google_compute_disk.temp_disk.id
+    source      = google_compute_disk.temp_disk.id
     auto_delete = false
   }
 
