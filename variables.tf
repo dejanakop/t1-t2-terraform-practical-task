@@ -9,3 +9,20 @@ variable "region" {
   type        = string
   default     = "europe-central2"
 }
+
+variable "base_name" {
+  description = "Base name that will be used as a prefix for resource names"
+  type        = string
+  default     = "dkop-terraform-practical-task"
+}
+
+variable "source_ranges" {
+  description = "My source ranges"
+  type        = list(string)
+}
+
+variable "health_check_ranges" {
+  description = "GCP Health Check Ranges"
+  type        = list(string)
+  default     = ["130.211.0.0/22", "35.191.0.0/16"]
+}
