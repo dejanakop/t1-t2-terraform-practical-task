@@ -27,3 +27,12 @@ module "mig" {
   mig_region        = var.region
   mig_zones         = var.zones
 }
+
+module "lb" {
+  source             = "./modules/lb"
+  load_balancer_name = "${var.base_name}-web-lb"
+  subnetwork         = module.network.subnet
+  health_checks      = module.mig.health_check
+  backend_mig        = module.mig.mig
+  region             = var.region
+}
