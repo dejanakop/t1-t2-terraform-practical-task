@@ -3,6 +3,7 @@ name: Terraform Pull Request Checks
 on:
   pull_request:
     branches: [ main ]
+    types: [ opened, synchronize, reopened ]
 
 jobs:
 
@@ -23,7 +24,7 @@ jobs:
         run: terraform fmt -recursive
       - name: Commit Changes
         run: |
-          if [ git diff --quiet]; then
+          if git diff --quiet; then
             echo "Nothing to commit"
             exit 0
           fi
