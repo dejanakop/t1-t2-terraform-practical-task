@@ -33,5 +33,5 @@ resource "google_compute_instance" "temp_instance" {
 resource "google_compute_image" "default" {
   name        = "${var.base_name}-apache-image"
   family      = "${var.base_name}-apache-image-family"
-  source_disk = google_compute_instance.temp_instance.source_disk[0].source_disk
+  source_disk = google_compute_instance.temp_instance.boot_disk
 }
