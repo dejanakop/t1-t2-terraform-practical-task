@@ -29,10 +29,10 @@ module "mig" {
 }
 
 module "lb" {
-  source = "./modules/lb"
+  source             = "./modules/lb"
   load_balancer_name = "${var.base_name}-web-lb"
-  subnetwork = module.network.subnet
-  health_checks = module.mig.health_check
-  backend_mig = module.mig.mig
-  region = var.region
+  subnetwork         = module.network.subnet
+  health_checks      = module.mig.health_check
+  backend_mig        = module.mig.mig
+  region             = var.region
 }
