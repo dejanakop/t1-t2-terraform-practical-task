@@ -12,8 +12,8 @@ variable "region" {
 
 variable "zones" {
   description = "Default Zones"
-  type = list(string)
-  default = ["europe-central2-a", "europe-central2-c", "europe-central2-c"]
+  type        = list(string)
+  default     = ["europe-central2-a", "europe-central2-c", "europe-central2-c"]
 }
 
 variable "base_name" {
