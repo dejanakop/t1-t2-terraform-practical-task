@@ -1,11 +1,11 @@
 variable "base_name" {
   description = "Base name used as a prefix for resource names"
-  type = string
+  type        = string
 }
 
 variable "region" {
   description = "Region"
-  type = string
+  type        = string
 }
 
 variable "subnets" {
@@ -17,5 +17,5 @@ variable "subnets" {
 
 variable "source_ranges" {
   description = "Allow ingress traffic from these IP ranges"
-  type = list(string)
+  type        = list(string)
 }
