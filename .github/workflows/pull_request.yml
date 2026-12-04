@@ -1,0 +1,52 @@
+name: Terraform Pull Request Checks
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+
+  fmt:
+    name: Terraform Fmt Check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Terraform Setup
+        uses: hashicorp/setup-terraform@v3
+      - name: Terraform Fmt Check Only
+        run: terraform fmt -check -recursive
+
+  validate:
+    name: Terraform Validate
+    needs: fmt
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Terraform Setup
+        uses: hashicorp/setup-terraform@v3
+      - name: Terraform Init
+        run: terraform init -backend=false -input=false
+      - name: Terraform Validate
+        run: terraform validate
+
+  tflint:
+    name: Terraform TFLint
+    needs: fmt
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@v4
+      - name: Terraform TFLint Init
+        run: tflint --init
+      - name: Terraform TFLint
+        run: tflint --recursive --minimum-failure-severity=error
