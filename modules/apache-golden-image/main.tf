@@ -3,7 +3,7 @@ resource "terraform_data" "startup_script_hash" {
 }
 
 resource "google_compute_instance" "temp_instance" {
-  
+
   name         = "temp-instance"
   machine_type = "e2.small"
   zone         = var.zone
