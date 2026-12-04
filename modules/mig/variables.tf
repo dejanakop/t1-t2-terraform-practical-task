@@ -30,14 +30,12 @@ variable "mig_name" {
 
 variable "mig_region" {
   description = "MIG region"
-  type        = string
-  default     = "europe-west1"
+  type = string
 }
 
 variable "mig_zones" {
   description = "List of zones across which MIG distributes VMs evenly"
-  type        = list(string)
-  default     = ["europe-west1-a", "europe-west1-b", "europe-west1-c"]
+  type = list(string)
 }
 
 variable "mig_size" {
