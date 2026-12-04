@@ -10,6 +10,12 @@ variable "region" {
   default     = "europe-central2"
 }
 
+variable "zones" {
+  description = "Default Zones"
+  type        = list(string)
+  default     = ["europe-central2-a", "europe-central2-c", "europe-central2-c"]
+}
+
 variable "base_name" {
   description = "Base name that will be used as a prefix for resource names"
   type        = string
