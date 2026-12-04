@@ -17,3 +17,11 @@ module "apache_golden_image" {
   zone      = "europe-central2-a"
   tags      = module.network.http_tags
 }
+
+module "mig" {
+  source = "./modules/mig"
+  mig_name = "${var.base_name}-web-mig"
+  mig_subnetwork = module.network.subnet
+  mig_instance_tags = module.network.http_tags
+  mig_source_image = module.apache_golden_image.apache_golden_image_id
+}
