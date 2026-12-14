@@ -3,7 +3,7 @@ output "vpc_id" {
 }
 
 output "subnet" {
-  value = { for k, s in google_compute_subnetwork.subnet : k => s.id }
+  value = google_compute_subnetwork.subnet
 }
 
 output "http_tags" {

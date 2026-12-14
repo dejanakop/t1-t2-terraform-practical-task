@@ -13,7 +13,7 @@ module "network" {
 module "apache_golden_image" {
   source    = "./modules/apache-golden-image"
   base_name = var.base_name
-  subnet    = module.network.subnet
+  subnet    = module.network.subnet["europe-central2-subnet"].id
   zone      = "europe-central2-a"
   tags      = module.network.http_tags
 }
@@ -21,7 +21,7 @@ module "apache_golden_image" {
 module "mig" {
   source            = "./modules/mig"
   mig_name          = "${var.base_name}-web-mig"
-  mig_subnetwork    = module.network.subnet
+  mig_subnetwork    = module.network.subnet["europe-central2-subnet"].id
   mig_instance_tags = module.network.http_tags
   mig_source_image  = module.apache_golden_image.apache_golden_image_id
   mig_region        = var.region
@@ -31,8 +31,8 @@ module "mig" {
 module "lb" {
   source             = "./modules/lb"
   load_balancer_name = "${var.base_name}-web-lb"
-  subnetwork         = module.network.subnet
-  health_checks      = module.mig.health_check
+  subnetwork         = module.network.subnet["europe-central2-subnet"].id
+  health_checks      = [module.mig.health_check]
   backend_mig        = module.mig.mig
   region             = var.region
 }

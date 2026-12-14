@@ -15,8 +15,9 @@ resource "google_compute_region_backend_service" "default" {
   protocol      = "HTTP"
 
   backend {
-    group          = var.backend_mig
-    balancing_mode = "UTILIZATION"
+    group           = var.backend_mig
+    balancing_mode  = "UTILIZATION"
+    capacity_scaler = 1.0
   }
 }
 
