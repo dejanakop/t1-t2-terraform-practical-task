@@ -1,6 +1,6 @@
 resource "google_compute_region_instance_template" "default" {
 
-  name_prefix = "${var.mig_name}-instance-template-"
+  name_prefix = "${var.mig_name}-vm-template-"
   region      = var.mig_region
   network_interface {
     subnetwork = var.mig_subnetwork
